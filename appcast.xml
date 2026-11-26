@@ -3,6 +3,23 @@
     <channel>
         <title>SnapUI</title>
         <item>
+            <title>1.1.20</title>
+            <pubDate>Thu, 26 Nov 2026 00:10:03 -0500</pubDate>
+            <sparkle:version>22</sparkle:version>
+            <sparkle:shortVersionString>1.1.20</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<p>SnapUI 1.1.20: recordings you stop yourself are kept. Tap ⌥R, pick an area, tap again or press Stop, and the clip lands at the edge as a card; a blue ring shows what's being recorded, and if a recording can't be made, SnapUI says why.</p>
+]]></description>
+            <enclosure url="https://sprouthouse.github.io/snapui-updates/SnapUI-1.1.20.zip" length="5308736" type="application/octet-stream" sparkle:edSignature="lOkK/PCf9FQ/5nYZ8b6YsJxVXZ6smN710uM6BQd0P/afbxHNdvNfwdsu9FKeuLbCAWr1O7i8lSSXF0Ihwh5/Dw=="/>
+            <sparkle:deltas>
+                <enclosure url="https://sprouthouse.github.io/snapui-updates/SnapUI22-21.delta" sparkle:deltaFrom="21" length="553390" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976336" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="Lxi0oVnyyz1h+QqwiDm3CwlUCWujkQp7FxqbUpkm4tJUuWuyv2EPwe/HDjmuBs3rEP0JSGz1pd6vhSkQyAdRDg=="/>
+                <enclosure url="https://sprouthouse.github.io/snapui-updates/SnapUI22-20.delta" sparkle:deltaFrom="20" length="586378" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976336" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="FGDAwdgc4nTKydWrKGUwm6cMAnio6/G7A2YfkL+cGmK4jXjKfZLt2m910X38+Bt5ilJ4SYu4NB4Exd/C4JSOAg=="/>
+                <enclosure url="https://sprouthouse.github.io/snapui-updates/SnapUI22-19.delta" sparkle:deltaFrom="19" length="835186" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976336" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="XpMiNxjhbbaSmbbypMjUOQn2Ar9h3oh5fkoRRNey1nN0nBCNSctqJZSJQ7IXM+eKeXd7AcfeEpKbMi8eAx8kDw=="/>
+                <enclosure url="https://sprouthouse.github.io/snapui-updates/SnapUI22-18.delta" sparkle:deltaFrom="18" length="1404146" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862320" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="4VuipzdDAx7J4DGgVdSwk6NtW2s9MS5dF++/H4hlpRjIU05Dls2U5CUxjaR7E8Um8yPwXSIAilMXl3aDUNOPAA=="/>
+                <enclosure url="https://sprouthouse.github.io/snapui-updates/SnapUI22-17.delta" sparkle:deltaFrom="17" length="1455134" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862320" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="WzNNgwMi/epLrcf75LoN6zlneeyBpLtyjAsBETPC5XjdNLImTsDkjBPK9sHVh9YLVQIIIVcI63YMV8Djq/PYAw=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>1.1.19</title>
             <pubDate>Mon, 09 Nov 2026 17:09:54 -0500</pubDate>
             <sparkle:version>21</sparkle:version>
@@ -34,23 +51,6 @@
                 <enclosure url="https://sprouthouse.github.io/snapui-updates/SnapUI20-17.delta" sparkle:deltaFrom="17" length="1407982" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862320" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="r314hQXSjGhMZfqVgJofN8Zr6uKd7wIOvQ8cvGAPy6fTB0d3l3A2eSCoKaqFhlmB9nctw2imGCUp0zciW5jlBg=="/>
                 <enclosure url="https://sprouthouse.github.io/snapui-updates/SnapUI20-16.delta" sparkle:deltaFrom="16" length="1527094" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862320" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="NBu5F5MO5tNGZm1GSh6XHNmKqZ46R+7y5Q+Did2cyFp4vgbhfulRLcFAztKJ1baRlsYGFZIBqap4bJLAesiqCA=="/>
                 <enclosure url="https://sprouthouse.github.io/snapui-updates/SnapUI20-15.delta" sparkle:deltaFrom="15" length="1535782" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862320" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="OWPRP1pAbpRTHdRjTasT77f83AnkC9Z4Ht8qZB6NMUdCKpJGw2zG/SEgUoxg6Yz6IV6SZsTO3mOqFvp1LyWRAg=="/>
-            </sparkle:deltas>
-        </item>
-        <item>
-            <title>1.1.17</title>
-            <pubDate>Fri, 06 Nov 2026 15:10:22 -0500</pubDate>
-            <sparkle:version>19</sparkle:version>
-            <sparkle:shortVersionString>1.1.17</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<p>SnapUI 1.1.17: safer updates. Sparkle, which installs them, is now 2.10.1 with its security fixes, SnapUI loads code only from inside itself, and its test links are gone from the app you install. Reopen Last Closed no longer brings back phone shots, and Claude Code is told which screenshots came from your phone.</p>
-]]></description>
-            <enclosure url="https://sprouthouse.github.io/snapui-updates/SnapUI-1.1.17.zip" length="5213030" type="application/octet-stream" sparkle:edSignature="cy8eMMpNkm0eL2xnXJwQZzKB4eip77JWa0BlATeDkf6XPLJIRYuzc/wgObn1gKTR2d9RetJri8NUac6RMq0SDQ=="/>
-            <sparkle:deltas>
-                <enclosure url="https://sprouthouse.github.io/snapui-updates/SnapUI19-18.delta" sparkle:deltaFrom="18" length="1211322" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862320" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="63L3e1jhXAQZU4uIqjvo6oTnQtISMeGOImYrfjmN2ANkjjpV3B1B9zK6xxhv3Gjbyri5UYrl+Z91V59hkpQGCQ=="/>
-                <enclosure url="https://sprouthouse.github.io/snapui-updates/SnapUI19-17.delta" sparkle:deltaFrom="17" length="1263522" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862320" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="e4bzut49taL8854OjdDfTy/m3dAzVGOy2ghwv7STkgilzYTnDCJuXHwsLBCnRAZ88ZFvGvdDMkutT09wmZhIBg=="/>
-                <enclosure url="https://sprouthouse.github.io/snapui-updates/SnapUI19-16.delta" sparkle:deltaFrom="16" length="1408126" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862320" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="c/bm+hDJleDX6zfS/zRyi+Gxug8nIzRvrGlwItu2XJ2SHSehBhQgM04pHwCHN+PFxLRcLqx0H9QF7koI6oqXDw=="/>
-                <enclosure url="https://sprouthouse.github.io/snapui-updates/SnapUI19-15.delta" sparkle:deltaFrom="15" length="1421586" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862320" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="jiAAVpyeLe+/BggcrGgpYaQyZM9vYjUGQYqBOiBTif1pxEvD4wj9DTxT7h/N2sGu5/Clmuf20hI04RAuWD2KBA=="/>
-                <enclosure url="https://sprouthouse.github.io/snapui-updates/SnapUI19-14.delta" sparkle:deltaFrom="14" length="1473910" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="862320" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="JhFVDnB1OqygYPh++bfoaxBLWDPd99nJFudtKPuJXX+draBEzacgHIZyaxDkcejDNMbHN80V/PhR3A5E+BWSCw=="/>
             </sparkle:deltas>
         </item>
     </channel>
