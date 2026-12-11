@@ -1,30 +1,1259 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Install SnapUI</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SnapUI</title>
+<meta name="description" content="One keystroke from your screen to your AI agent. Privacy-focused productivity. A free screenshot tool for the Mac menu bar.">
+<meta name="theme-color" content="#070a14">
+<meta property="og:title" content="SnapUI">
+<meta property="og:description" content="One keystroke from your screen to your AI agent. Privacy-focused productivity.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='30' fill='%23141a2b'/%3E%3Cg fill='%2333d16e'%3E%3Crect x='45.6' y='45.6' width='6.8' height='6.8' rx='1.7'/%3E%3Crect x='56.6' y='45.6' width='6.8' height='6.8' rx='1.7'/%3E%3Crect x='67.6' y='45.6' width='6.8' height='6.8' rx='1.7'/%3E%3Crect x='45.6' y='56.6' width='6.8' height='6.8' rx='1.7'/%3E%3Crect x='56.6' y='56.6' width='6.8' height='6.8' rx='1.7'/%3E%3Crect x='67.6' y='56.6' width='6.8' height='6.8' rx='1.7'/%3E%3Crect x='45.6' y='67.6' width='6.8' height='6.8' rx='1.7'/%3E%3Crect x='56.6' y='67.6' width='6.8' height='6.8' rx='1.7'/%3E%3Crect x='67.6' y='67.6' width='6.8' height='6.8' rx='1.7'/%3E%3C/g%3E%3Cpath d='M31 55V39a8 8 0 0 1 8-8h16M89 65v16a8 8 0 0 1-8 8H65' fill='none' stroke='%23fff' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--ink2:#6e6e73;--code:#f0f0f3;--edge:rgba(0,0,0,.08);--accent:#0a84ff}
-@media (prefers-color-scheme:dark){:root{--bg:#111214;--card:#1c1d20;--ink:#f5f5f7;--ink2:#a1a1a6;--code:#26272b;--edge:rgba(255,255,255,.1)}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
-main{max-width:620px;margin:0 auto;padding:56px 16px}
-.head{display:flex;align-items:center;gap:16px;margin-bottom:28px}.head img{width:72px;height:72px}
-h1{font-size:30px;margin:0;line-height:1.1}.sub{color:var(--ink2);margin:4px 0 0}
-.card{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:22px;margin-bottom:16px}
-h2{font-size:17px;margin:0 0 8px}p{margin:0 0 10px}ol{margin:0;padding-left:20px}li{margin:4px 0}
-.cmd{display:flex;gap:8px;align-items:stretch;margin:12px 0 4px}
-code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
-.cmd code{flex:1;background:var(--code);border-radius:10px;padding:12px;overflow-x:auto;white-space:nowrap}
-button{border:0;border-radius:10px;background:var(--accent);color:#fff;font:600 14px -apple-system,system-ui,sans-serif;padding:0 16px;cursor:pointer;min-width:76px}
-.muted{color:var(--ink2);font-size:14px}a{color:var(--accent)}
-</style></head><body><main>
-<div class="head"><img src="icon.png" alt=""><div><h1>SnapUI</h1><p class="sub">Screenshots that go straight to Claude. Free, for macOS 15 or later.</p></div></div>
-<div class="card"><h2>Install (recommended)</h2>
-<p>Open <b>Terminal</b> (in Applications → Utilities), paste this line and press Return:</p>
-<div class="cmd"><code id="c">curl -fsSL https://sprouthouse.github.io/snapui-updates/install.sh | bash</code><button id="b">Copy</button></div>
-<p class="muted">It downloads the latest SnapUI, checks it, puts it in Applications and opens it. No security warning, and SnapUI keeps itself up to date after that.</p></div>
-<div class="card"><h2>Or download the disk image</h2>
-<p><a href="download/SnapUI.dmg">SnapUI.dmg</a>. Drag SnapUI into Applications. macOS will say it can't check it for malware, because SnapUI isn't sold through Apple:</p>
-<ol><li>Click <b>Done</b> on that message.</li><li>Open <b>System Settings → Privacy &amp; Security</b>.</li><li>Scroll down and click <b>Open Anyway</b> next to SnapUI, then confirm.</li></ol></div>
-<p class="muted">Everything SnapUI captures stays on your Mac until you send it.</p>
-</main><script>
-document.getElementById('b').onclick=async e=>{try{await navigator.clipboard.writeText(document.getElementById('c').textContent);e.target.textContent='Copied'}catch{e.target.textContent='Select it'}setTimeout(()=>e.target.textContent='Copy',1600)}
-</script></body></html>
+@property --turn { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+
+:root {
+  --night: #060914;
+  --ink: #f5f7fb;
+  --ink-2: rgba(235, 240, 250, .72);
+  --ink-3: rgba(235, 240, 250, .5);
+  --glass: rgba(255, 255, 255, .055);
+  --glass-edge: rgba(255, 255, 255, .13);
+  --blue: #3d8bff;
+  --orange: #ff8a3d;
+  --red: #ff4a4a;
+  --ease: cubic-bezier(.22, .8, .22, 1);
+  --radius-card: clamp(36px, 7vw, 72px);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--ink);
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; }
+::selection { background: rgba(61, 139, 255, .45); }
+
+/* ── The backdrop: a wall of wireframe screenshots behind the hero, soft pixels below ── */
+.light { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: #06070b; }
+.light canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.light::before { /* the middle stays deep, the corners fall away */
+  content: ""; position: absolute; inset: 0; z-index: 1; opacity: var(--soft, 0);   /* only over the blurred tiles below the hero */
+  /* Test: dimmed, so the cards pop. A dark wash over everything, deepest where the content sits. */
+  background: radial-gradient(60% 65% at 50% 50%, rgba(5, 6, 10, .62), rgba(5, 6, 10, .5) 60%, rgba(5, 6, 10, .9));
+}
+
+
+/* ── Frosted glass: a blurred pane whose edges catch the moving light ─────────────── */
+.glass {
+  position: relative;
+  background:
+    linear-gradient(150deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .015) 50%, rgba(255, 255, 255, .035)),
+    rgba(12, 16, 32, .5);
+  -webkit-backdrop-filter: blur(44px) saturate(160%);
+  backdrop-filter: blur(44px) saturate(160%);
+  border-radius: var(--r, 28px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 40px 80px -30px rgba(0, 0, 0, .6);
+  isolation: isolate;
+}
+.glass::before { /* the rim: blue one side, green the other (the logo's colours), turning slowly */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
+  background: var(--rim, conic-gradient(from var(--turn),
+    rgba(51, 209, 110, .9), rgba(255, 255, 255, .18) 16%, rgba(130, 170, 255, .22) 30%,
+    rgba(90, 155, 255, 1) 48%, rgba(255, 255, 255, .16) 66%, rgba(51, 209, 110, .3) 84%, rgba(51, 209, 110, .9)));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: turn 34s linear infinite;
+  pointer-events: none;
+}
+.glass::after { /* light pooling on the glass itself */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1;
+  background:
+    radial-gradient(60% 50% at calc(80% + 12% * sin(var(--turn))) calc(12% + 8% * cos(var(--turn))), var(--pool-a, rgba(51, 209, 110, .09)), transparent 70%),
+    radial-gradient(60% 55% at calc(14% - 10% * sin(var(--turn))) calc(88% - 8% * cos(var(--turn))), var(--pool-b, rgba(60, 130, 255, .18)), transparent 70%);
+  animation: turn 34s linear infinite;
+  pointer-events: none;
+}
+@keyframes turn { to { --turn: 360deg; } }
+/* Each container's edge tells its own part of the story. The hero keeps the turning blue and
+   green; the others swap `--rim` (the edge) and the two pools of light on the glass. */
+/* Dictate: lit from below, where the message box listens. */
+#demo-dictate { --rim: linear-gradient(0deg, rgba(90, 155, 255, 1), rgba(130, 170, 255, .28) 45%, rgba(255, 255, 255, .13));
+  --pool-a: rgba(60, 130, 255, .06); --pool-b: rgba(60, 130, 255, .22); }
+/* Tuck: light along the right edge, where the cards wait. */
+#demo-tuck { --rim: linear-gradient(270deg, rgba(255, 255, 255, .95), rgba(150, 185, 255, .4) 22%, rgba(255, 255, 255, .1) 65%);
+  --pool-a: rgba(255, 255, 255, .07); --pool-b: rgba(60, 130, 255, .1); }
+/* Scroll: a band of light that keeps running down the sides. */
+#demo-scroll { --rim: repeating-linear-gradient(180deg, rgba(255, 255, 255, .12) 0, rgba(90, 155, 255, 1) 12%, rgba(255, 255, 255, .12) 26%, rgba(255, 255, 255, .12) 100%);
+  --pool-a: rgba(60, 130, 255, .08); --pool-b: rgba(60, 130, 255, .14); }
+#demo-scroll.glass::before { background-size: 100% 125%; animation: run-down 5s linear infinite; }
+@keyframes run-down { from { background-position: 0 0; } to { background-position: 0 -500%; } }
+/* Record: red from the corner, breathing like a recording light. */
+#demo-record { --rim: linear-gradient(135deg, rgba(255, 69, 58, 1), rgba(255, 69, 58, .32) 34%, rgba(255, 255, 255, .12) 70%);
+  --pool-a: rgba(255, 255, 255, .04); --pool-b: rgba(255, 69, 58, .1); }
+#demo-record.glass::before { animation: rec-breathe 1.6s ease-in-out infinite alternate; }
+@keyframes rec-breathe { from { opacity: .5; } to { opacity: 1; } }
+/* From your phone: light comes in from the phone's side and settles blue on the Mac's. */
+.phone-sec { --rim: linear-gradient(90deg, rgba(255, 255, 255, .85), rgba(255, 255, 255, .2) 26%, rgba(255, 255, 255, .1) 50%, rgba(90, 155, 255, .3) 76%, rgba(90, 155, 255, 1));
+  --pool-a: rgba(60, 130, 255, .16); --pool-b: rgba(255, 255, 255, .05); }
+/* Privacy: one even, colourless line all the way round. Sealed; nothing moving. */
+.privacy { --rim: rgba(255, 255, 255, .3); --pool-a: transparent; --pool-b: rgba(255, 255, 255, .04); }
+/* Install: green for the way we recommend, a plain quiet edge for the other. */
+.install .step:first-child { --rim: linear-gradient(160deg, rgba(51, 209, 110, 1), rgba(51, 209, 110, .3) 48%, rgba(255, 255, 255, .14));
+  --pool-a: rgba(51, 209, 110, .1); --pool-b: rgba(51, 209, 110, .06); }
+.install .step:last-child { --rim: rgba(255, 255, 255, .17); --pool-a: transparent; --pool-b: transparent; }
+
+
+/* ── Hero ─────────────────────────────────────────────────────────────────────────── */
+.hero {
+  min-height: 100vh; min-height: 100svh;
+  display: grid; place-items: center;
+  padding: clamp(40px, 8vh, 72px) 16px clamp(48px, 7vh, 64px);
+  position: relative;
+}
+.card {
+  --r: var(--radius-card);
+  width: min(720px, 100%);
+  min-height: min(690px, calc(100svh - 120px));
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: clamp(32px, min(8vw, 7vh), 72px) clamp(20px, 6vw, 56px);
+  text-align: center;
+  opacity: 0; transform: scale(.975);
+  animation: card-in .45s 0s var(--out) forwards;
+}
+@keyframes card-in { to { opacity: 1; transform: none; } }
+@keyframes fade-in { to { opacity: 1; } }
+@keyframes glow-in { to { opacity: .85; } }
+
+/* The opening, in one easing family: things arrive with a soft expo-out, and the one
+   layout move (logo settling, button opening) uses a symmetric ease-in-out so nothing jumps.
+   0.05 tile · 0.22 corners draw out · 0.5 shutter flash · 0.55 wordmark · 1 pixels play the send rhythm once and rest green ·
+   0.95 logo settles smaller above the wordmark as the button opens under it */
+:root { --out: cubic-bezier(.16, 1, .3, 1); --inout: cubic-bezier(.65, 0, .35, 1);
+  /* Fast in, hard stop: the intro clicks into place like a shutter. */
+  --snap: cubic-bezier(.3, 1.35, .45, 1); }
+.mark {
+  width: clamp(120px, min(34vw, 30vh), 270px); aspect-ratio: 1;
+  border-radius: 27%;
+  background: linear-gradient(160deg, rgba(36, 44, 70, .72), rgba(14, 18, 32, .78));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .12),
+    inset 0 1px 0 rgba(255, 255, 255, .14),
+    0 30px 60px -20px rgba(0, 0, 0, .65),
+    0 0 0 1px rgba(0, 0, 0, .25);
+  display: grid; place-items: center; overflow: hidden;
+  opacity: 0; transform: translateY(10px) scale(.9);
+  will-change: transform, opacity;
+  animation: arrive-soft .32s .05s var(--out) forwards, settle .42s .95s var(--snap) forwards;
+}
+@keyframes arrive-soft { to { opacity: 1; transform: none; } }
+/* The moment the corners close: a quick flash across the tile, a camera's shutter. */
+.mark { position: relative; }
+.mark::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #fff; opacity: 0;
+  pointer-events: none; animation: shutter .32s .5s ease-out; }
+@keyframes shutter { 20% { opacity: .2; } }
+@keyframes settle { to { width: clamp(72px, min(17vw, 14vh), 128px); } }
+.mark svg { width: 100%; height: 100%; overflow: visible; }
+/* Each corner grows out from its bend to both tips. */
+.mark .bracket {
+  fill: none; stroke: #fff; stroke-width: 5.2; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 0 40; stroke-dashoffset: -20; opacity: 0;
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, .55)) drop-shadow(0 0 9px rgba(160, 190, 255, .3));
+  animation: draw .26s .22s var(--snap) forwards, show .1s .22s ease-in forwards;
+}
+.mark .sq.b .bracket { animation-delay: .26s; }
+@keyframes draw { to { stroke-dasharray: 40 0; stroke-dashoffset: 0; } }
+@keyframes show { to { opacity: 1; } }
+/* What the shot holds: a 3×3 grid of pixels that plays the send capsule's rhythm once after
+   the intro, in the app's own colours: blue flash, softer blue flash, then green, where it
+   stays. The full green grid is the logo at rest. The corners squeeze like a shutter on each beat. */
+.mark .px { fill: #33d16e; transform-box: fill-box; transform-origin: center;
+  animation: blink 2.7s 1s both; }
+.mark .sq { transform-box: fill-box; transform-origin: center; animation: squeeze-a 2.7s 1s both; }
+.mark .sq.b { animation-name: squeeze-b; }
+@keyframes blink {
+  0%     { opacity: 0;   fill: #458fff; transform: scale(1); }
+  5.33%  { opacity: 0;   fill: #458fff; transform: scale(.6);  animation-timing-function: var(--out); }
+  9.33%  { opacity: 1;   fill: #458fff; transform: scale(1.1); animation-timing-function: cubic-bezier(.2, .6, .35, 1); }
+  32%    { opacity: .12; fill: #458fff; transform: scale(1); }
+  42.67% { opacity: .12; fill: #458fff; transform: scale(1);   animation-timing-function: var(--out); }
+  46.67% { opacity: .55; fill: #458fff; transform: scale(1.05); animation-timing-function: cubic-bezier(.2, .6, .35, 1); }
+  69.33% { opacity: .12; fill: #458fff; transform: scale(1); }
+  80%    { opacity: .12; fill: #33d16e; transform: scale(.7);  animation-timing-function: cubic-bezier(.3, 1.6, .45, 1); }
+  86.67%, 100% { opacity: 1; fill: #33d16e; transform: scale(1); }
+}
+@keyframes squeeze-a {
+  0%, 2.67%, 40%, 77.33%, 100% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .75, 0); }
+  8%     { transform: translate(5px, 5px); animation-timing-function: cubic-bezier(.3, 1.6, .45, 1); }
+  45.33% { transform: translate(3px, 3px); animation-timing-function: cubic-bezier(.3, 1.6, .45, 1); }
+  82.67% { transform: translate(6px, 6px); animation-timing-function: cubic-bezier(.3, 1.6, .45, 1); }
+  21.33%, 58.67%, 98.67% { transform: none; }
+}
+@keyframes squeeze-b {
+  0%, 2.67%, 40%, 77.33%, 100% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .75, 0); }
+  8%     { transform: translate(-5px, -5px); animation-timing-function: cubic-bezier(.3, 1.6, .45, 1); }
+  45.33% { transform: translate(-3px, -3px); animation-timing-function: cubic-bezier(.3, 1.6, .45, 1); }
+  82.67% { transform: translate(-6px, -6px); animation-timing-function: cubic-bezier(.3, 1.6, .45, 1); }
+  21.33%, 58.67%, 98.67% { transform: none; }
+}
+@keyframes rise { to { opacity: 1; transform: none; } }
+@keyframes pop  { to { opacity: 1; transform: none; } }
+
+.logo-row { padding-bottom: clamp(22px, min(5vw, 4.5vh), 44px); display: grid; justify-items: center;
+  animation: tighten .42s .95s var(--snap) forwards; }
+@keyframes tighten { to { padding-bottom: clamp(16px, min(3vw, 2.6vh), 26px); } }
+.wordmark {
+  margin: 0; font-weight: 700; letter-spacing: -.035em; line-height: 1;
+  font-size: clamp(48px, min(11vw, 11vh), 104px);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+  color: #fff; text-shadow: 0 0 30px rgba(255, 255, 255, .18);
+  opacity: 0; transform: translateY(14px);
+  animation: rise .4s .55s var(--out) forwards;
+}
+
+/* The button's row opens as the logo settles, so the block grows and re-centres in one move. */
+.slot { display: grid; grid-template-rows: 0fr; animation: open .42s .95s var(--snap) forwards; }
+.slot > * { min-height: 0; padding-top: clamp(22px, min(3.5vw, 3.5vh), 34px); }
+@keyframes open { to { grid-template-rows: 1fr; } }
+.cta { display: flex; flex-direction: column; align-items: center; gap: 12px;
+  opacity: 0; transform: translateY(10px) scale(.97); visibility: hidden;
+  animation: arrive .36s 1.1s var(--out) forwards; }
+@keyframes arrive { to { opacity: 1; transform: none; visibility: visible; } }
+
+.button {
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 56px; padding: 0 28px; border-radius: 999px;
+  font: 600 17px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; letter-spacing: -.01em;
+  color: #0b0f1c; text-decoration: none;
+  background: linear-gradient(180deg, #fff, #e9eefa);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .5), 0 10px 30px -8px rgba(80, 140, 255, .55), 0 6px 26px -6px rgba(51, 209, 110, .35);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+.button:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(255, 255, 255, .7), 0 14px 36px -8px rgba(80, 140, 255, .7), 0 8px 32px -6px rgba(51, 209, 110, .45); }
+.button:active { transform: translateY(1px) scale(.99); }
+.button:focus-visible, .link:focus-visible, .copy:focus-visible { outline: 2px solid #8fb7ff; outline-offset: 3px; }
+.button svg { width: 18px; height: 18px; }
+.meta { font-size: 14px; color: var(--ink-3); margin: 0; min-height: 1.4em; }
+.meta a { color: var(--ink-2); text-underline-offset: 3px; }
+
+.tagline {
+  margin: clamp(16px, min(3.5vw, 3vh), 30px) auto 0; max-width: 56ch; text-wrap: balance;
+  font-size: clamp(17px, 2.3vw, 21px); line-height: 1.45; color: var(--ink-2);
+  opacity: 0; transform: translateY(10px); animation: rise .4s .7s var(--out) forwards;
+}
+
+.tagline span { color: #33d16e; } /* the logo's green */
+
+.cue { position: absolute; bottom: 22px; left: 50%; translate: -50% 0; color: var(--ink-3);
+  opacity: 0; animation: fade-in .4s 1.6s forwards; text-decoration: none; padding: 8px; }
+.cue svg { width: 22px; height: 22px; display: block; animation: nudge 2.6s 2.8s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateY(4px); } }
+
+/* ── Below the fold ───────────────────────────────────────────────────────────────── */
+section { padding: clamp(72px, 12vw, 140px) 16px 0; }
+.wrap { max-width: 1040px; margin: 0 auto; }
+.head { text-align: center; margin-bottom: clamp(32px, 5vw, 56px); }
+h2 { margin: 0; font: 700 clamp(32px, 5.4vw, 52px)/1.08 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif; letter-spacing: -.03em; }
+.head p { margin: 12px 0 0; color: var(--ink-2); font-size: clamp(17px, 2vw, 20px); }
+
+/* Shortcuts: swipe, or pick one, to see it as the app's welcome shows it */
+.tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 0 auto 20px; }
+.tabs button {
+  display: inline-flex; align-items: center; gap: 9px; height: 42px; padding: 0 16px 0 8px; border: 0; border-radius: 999px; cursor: pointer;
+  font: 600 15px -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: var(--ink-2);
+  background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
+  transition: color .25s, background .25s, box-shadow .25s;
+}
+.tabs button:hover { color: var(--ink); background: rgba(255, 255, 255, .08); }
+.tabs button[aria-selected="true"] { color: var(--ink); background: rgba(255, 255, 255, .13);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .24), 0 0 26px -6px rgba(61, 139, 255, .65); }
+.tabs button:focus-visible { outline: 2px solid #8fb7ff; outline-offset: 3px; }
+.pair { display: flex; gap: 3px; }
+kbd {
+  display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px;
+  border-radius: 7px; font: 600 13px/1 -apple-system, system-ui, sans-serif; color: #fff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .06));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), inset 0 -2px 0 rgba(0, 0, 0, .25), 0 4px 10px -4px rgba(0, 0, 0, .5);
+}
+.slides { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  overscroll-behavior-x: contain; padding: 8px 0 56px; margin-bottom: -48px; }
+.slides::-webkit-scrollbar { display: none; }
+.slide { --r: 32px; flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always;
+  display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(24px, 4vw, 52px); align-items: center;
+  padding: clamp(22px, 4vw, 44px); }
+.slide .about { display: grid; gap: 12px; }
+.slide .pair { gap: 8px; }
+.slide .pair kbd { min-width: 52px; height: 52px; font-size: 22px; border-radius: 13px; }
+.slide h3 { margin: 8px 0 0; font: 700 clamp(26px, 3vw, 34px)/1.1 -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif; letter-spacing: -.025em; }
+.slide .what { margin: -4px 0 0; color: var(--ink-3); }
+.slide ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 10px; color: var(--ink-2); }
+.slide li { display: flex; gap: 10px; align-items: baseline; }
+.slide li b { flex: none; font-size: 11.5px; font-weight: 700; letter-spacing: .05em; color: var(--ink);
+  background: rgba(255, 255, 255, .1); border-radius: 6px; padding: 3px 7px; position: relative; top: -1px; }
+.demo { position: relative; aspect-ratio: 330 / 262; overflow: hidden; border-radius: 22px;
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .75), 0 0 0 1px rgba(255, 255, 255, .08); }
+
+/* The demo desk: drawn at 330 × 262 like the app's, scaled to fit */
+.desk { position: absolute; left: 0; top: 0; width: 330px; height: 262px; transform-origin: 0 0; overflow: hidden; color: #fff;
+  font: 400 10px/1.2 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+  background: linear-gradient(135deg, rgb(43, 51, 69), rgb(28, 33, 48) 50%, rgb(38, 33, 54)); }
+.desk p { margin: 0; }
+.desk .a, .desk .c, .desk .win, .desk .keys { position: absolute; }
+.desk .c { transform: translate(-50%, -50%); white-space: nowrap; }
+.desk .win { border-radius: 7px; overflow: hidden; background: rgb(247, 247, 247); display: flex; flex-direction: column; transition: background .25s; }
+.desk .win.lift { box-shadow: 0 3px 16px rgba(0, 0, 0, .25); }
+.desk .win.dark { background: rgb(31, 31, 31); }
+.desk .tl { height: 14px; flex: none; display: flex; gap: 4px; align-items: center; padding: 0 6px; background: rgb(235, 235, 235); transition: background .25s; }
+.desk .win.dark .tl { background: rgb(43, 43, 43); }
+.desk .tl i { width: 6px; height: 6px; border-radius: 50%; background: rgb(255, 94, 87); }
+.desk .tl i + i { background: rgb(255, 189, 46); }
+.desk .tl i + i + i { background: rgb(41, 199, 64); }
+.desk .body { flex: 1; position: relative; overflow: hidden; background: rgb(241, 243, 247); }
+.desk .keys { left: 16px; top: 240px; transform: translateY(-50%); display: flex; gap: 4px; align-items: center; }
+.desk .cap { width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center; font: 600 12px ui-rounded, -apple-system, system-ui, sans-serif;
+  background: rgb(62, 66, 78); box-shadow: 0 2.5px 0 rgba(0, 0, 0, .35); transition: transform .18s, box-shadow .18s, background .18s; }
+.desk .cap.down { background: rgb(10, 133, 255); transform: translateY(2px); box-shadow: 0 .5px 0 rgba(0, 0, 0, .35); }
+.desk .lbl { margin-left: 3px; padding: 3px 6px; border-radius: 6px; background: rgba(0, 0, 0, .45); font-size: 9px; font-weight: 700; letter-spacing: .4px; }
+.desk .ptr { display: block; width: 15px; height: 22px; }
+.desk .pill { display: flex; gap: 5px; align-items: center; padding: 5px 9px; border-radius: 12px; font-size: 10px; font-weight: 600;
+  background: rgba(28, 28, 28, .95); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+.desk .dim { left: 0; top: 0; width: 330px; height: 262px; background: #000; opacity: 0; }
+.desk .ring { border-radius: 9px; border: 1.6px solid; }
+.desk .ring.blue { border-color: rgb(69, 140, 255); box-shadow: 0 0 8px rgba(69, 140, 255, .8); }
+.desk .ring.red { border-color: rgb(255, 69, 59); box-shadow: 0 0 16px rgba(255, 69, 59, .55); }
+/* Dictate */
+.desk .design { left: 0; top: 0; width: 182px; padding: 8px; display: flex; gap: 8px; align-items: flex-start; transform-origin: 0 0; }
+.desk .dcard { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.desk .design em { font-style: normal; font-size: 6px; font-weight: 700; color: rgb(140, 140, 140); }
+.desk .dbox { background: #fff; border-radius: 6px; box-shadow: 0 1px 2px rgba(0, 0, 0, .08); }
+.desk .design i { display: block; border-radius: 3px; }
+.desk .design .h { width: 50px; height: 5px; background: rgb(28, 36, 51); }
+.desk .design .l { width: 62px; height: 3px; background: rgb(224, 224, 224); }
+.desk .design .l.s { width: 40px; margin-top: 3px; }
+.desk .design .btn { height: 10px; background: rgb(46, 122, 245); border-radius: 5px; }
+.desk .design .redline { position: absolute; right: 12px; top: 34px; width: 2px; height: 11px; background: rgb(255, 69, 59); }
+.desk .chat { border-radius: 8px; background: rgba(26, 26, 26, .97); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+.desk .hello { position: absolute; left: 10px; top: 10px; width: 97px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.desk .hello small { font-size: 8.5px; font-weight: 600; color: rgba(255, 255, 255, .55); }
+.desk .hello span, .desk .reply { font-size: 8px; color: rgba(255, 255, 255, .75); padding: 5px; border-radius: 8px; background: rgba(255, 255, 255, .1); }
+.desk .msg { left: 19.84px; top: 46px; width: 88.16px; padding: 6px; border-radius: 10px; background: rgba(255, 255, 255, .14); }
+.desk .msg p { margin-top: 5px; font-size: 8.5px; }
+.desk .win.inmsg { position: relative; height: 42px; }
+.desk .typing { left: 10px; top: 150px; display: flex; gap: 3px; }
+.desk .typing i { width: 4px; height: 4px; border-radius: 50%; background: #fff; }
+.desk .reply { left: 10px; top: 150px; width: 96px; color: rgba(255, 255, 255, .85); }
+.desk .barglow { border-radius: 50%; filter: blur(8px); left: 68px; top: 204px; width: 194px; height: 30px; }
+.desk .dbar { display: flex; flex-direction: column; gap: 4px; padding: 7px 8px 7px 10px; border-radius: 12px; background: rgba(28, 28, 28, .95);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 8px 26px rgba(0, 0, 0, .35); }
+.desk .dbar.on { box-shadow: inset 0 0 0 1px rgba(255, 69, 59, .55), 0 8px 26px rgba(255, 69, 59, .25); }
+.desk .r1 { display: flex; align-items: center; gap: 6px; height: 12px; font-size: 8.5px; color: rgba(255, 255, 255, .7); }
+.desk .mic { width: 8px; height: 11px; color: rgba(255, 255, 255, .7); }
+.desk .dbar.on .mic { color: rgb(255, 69, 59); }
+.desk .wave { display: flex; gap: 2px; align-items: center; height: 12px; }
+.desk .wave i { width: 2px; border-radius: 1px; background: rgb(255, 69, 59); }
+.desk .r2 { display: flex; align-items: center; gap: 8px; }
+.desk .typed { flex: 1; min-width: 0; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.desk .typed.empty { color: rgba(255, 255, 255, .45); }
+.desk .go { flex: none; width: 17px; height: 17px; border-radius: 50%; display: grid; place-items: center; background: rgb(10, 133, 255); font-size: 9px; }
+.desk .capsule { display: flex; align-items: center; gap: 7px; padding: 0 6px; border-radius: 11px; background: rgba(31, 31, 31, .97);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 6px 20px rgba(0, 0, 0, .4); }
+.desk .slot { flex: none; width: 40px; height: 26px; }
+.desk .arr { font-size: 7px; color: rgba(255, 255, 255, .5); }
+.desk .logo { flex: none; width: 15px; height: 15px; border-radius: 50%; display: grid; place-items: center; font-size: 9px; font-weight: 700;
+  color: rgb(224, 122, 79); background: rgb(41, 28, 23); }
+.desk .dest { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.desk .dest b { font-size: 8.5px; font-weight: 600; }
+.desk .dest small { font-size: 7px; color: rgba(255, 255, 255, .5); }
+.desk .cc { width: 9px; height: 9px; color: rgba(255, 255, 255, .5); }
+.desk .send { display: flex; align-items: center; gap: 3px; padding: 4px 7px; border-radius: 7px; background: rgb(10, 133, 255); font-size: 8.5px; font-weight: 600; }
+.desk .send .k { font-size: 7px; padding: 0 3px; border-radius: 2.5px; background: rgba(255, 255, 255, .22); }
+.desk .capsule .ring { position: absolute; inset: 0; border-radius: 11px; border: 1.2px solid transparent; }
+.desk .hint { font-size: 7.5px; color: rgba(255, 255, 255, .75); padding: 2px 6px; border-radius: 99px; background: rgba(28, 28, 28, .85); }
+/* Tuck */
+.desk .landing { left: 0; top: 0; width: 210px; height: 146px; padding: 12px;
+  background: radial-gradient(circle 220px at 80% 0, rgb(110, 92, 252), rgb(43, 36, 112) 110px, rgb(15, 15, 36) 220px); }
+.desk .landing .dots { display: flex; gap: 6px; margin-bottom: 12px; }
+.desk .landing .dots i { width: 18px; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .35); }
+.desk .landing b { display: block; font-size: 15px; font-weight: 800; line-height: 1.05; }
+.desk .landing p { margin-top: 5px; font-size: 7px; color: rgba(255, 255, 255, .6); }
+.desk .landing span { display: inline-block; margin-top: 9px; padding: 4px 10px; border-radius: 99px; font-size: 7.5px; font-weight: 700;
+  color: rgb(207, 199, 255); background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
+.desk .seldim { background: rgba(0, 0, 0, .22); }
+.desk .sel { border: 1px solid #fff; border-radius: 2px; }
+.desk .flash { left: 0; top: 0; width: 330px; height: 262px; background: #fff; opacity: 0; }
+.desk .shotcard { overflow: hidden; border-radius: 7px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), 0 3px 14px rgba(0, 0, 0, .35); }
+.desk .cardin { left: 0; top: 0; width: 140px; height: 72px; transform-origin: 0 0; overflow: hidden; }
+/* Scroll */
+.desk .chatpage { left: 0; top: 0; width: 176px; padding: 8px; display: flex; flex-direction: column; gap: 7px; background: rgb(250, 250, 250); transform-origin: 0 0; }
+.desk .row { display: flex; }
+.desk .row.mine { justify-content: flex-end; }
+.desk .bub { display: flex; flex-direction: column; gap: 3px; padding: 6px; margin-right: 30px; border-radius: 7px; background: rgb(232, 232, 232); }
+.desk .mine .bub { margin: 0 0 0 30px; background: rgb(46, 122, 245); }
+.desk .bub i { display: block; height: 4px; border-radius: 2px; background: rgb(140, 140, 140); }
+.desk .bub i + i { background: rgb(178, 178, 178); }
+.desk .mine .bub i { background: rgba(255, 255, 255, .85); }
+.desk .tall { overflow: hidden; border-radius: 6px; background: rgb(250, 250, 250); }
+.desk .tall::after { content: ""; position: absolute; inset: 0; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); }
+.desk .ptrgroup { width: 15px; height: 22px; }
+.desk .ud { position: absolute; left: 12px; top: 12px; width: 15px; height: 15px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 9px; font-weight: 800; color: rgb(69, 140, 255); background: rgba(255, 255, 255, .9); }
+.desk .note { font-size: 9.5px; font-weight: 600; color: rgba(255, 255, 255, .75); }
+/* Record */
+.desk .settings { left: 0; top: 0; width: 210px; height: 146px; padding: 10px; display: flex; flex-direction: column; gap: 8px;
+  background: rgb(242, 242, 247); transition: background .25s; }
+.desk .settings b { font-size: 10px; font-weight: 700; color: rgb(28, 36, 51); transition: color .25s; }
+.desk .opt { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border-radius: 6px; font-size: 8.5px;
+  color: rgb(64, 64, 64); background: #fff; transition: background .25s, color .25s; }
+.desk .sw { position: relative; width: 24px; height: 13px; border-radius: 7px; background: rgb(209, 209, 209); transition: background .25s; }
+.desk .sw::after { content: ""; position: absolute; left: 2px; top: 2px; width: 9px; height: 9px; border-radius: 50%; background: #fff; transition: left .25s; }
+.desk .settings.dark { background: rgb(26, 26, 26); }
+.desk .settings.dark b { color: #fff; }
+.desk .settings.dark .opt { background: rgb(43, 43, 43); color: rgb(217, 217, 217); }
+.desk .settings.dark .sw { background: rgb(77, 77, 77); }
+.desk .settings.dark .sw.first { background: rgb(48, 209, 89); }
+.desk .settings.dark .sw.first::after { left: 13px; }
+.desk .shotcard.rec .cardin { width: 210px; height: 146px; }
+.desk .rdot { width: 7px; height: 7px; border-radius: 50%; background: rgb(255, 69, 59); }
+.desk .time { font-variant-numeric: tabular-nums; }
+.desk .stop { color: rgba(255, 255, 255, .6); }
+.desk .click { width: 8px; height: 8px; border-radius: 50%; border: 2px solid transparent; transition: width .3s ease-out, height .3s ease-out, border-color .3s ease-out; }
+.desk .click.on { width: 22px; height: 22px; border-color: rgba(255, 255, 255, .9); }
+.desk .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 20px; height: 20px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 8px; background: rgba(0, 0, 0, .5); }
+.desk .dur { left: 4px; bottom: 4px; padding: 2px 4px; border-radius: 5px; font-size: 7.5px; font-weight: 600; background: rgba(0, 0, 0, .6); }
+
+/* From your phone */
+.phone-sec { --r: 36px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(22px, 4vw, 48px);
+  align-items: center; padding: clamp(28px, 5vw, 52px); }
+.phone-sec h2 { margin: 0 0 12px; text-wrap: balance; }
+.phone-sec .lead { margin: 0 0 20px; color: var(--ink-2); font-size: clamp(17px, 2vw, 19px); text-wrap: pretty; }
+.phone-sec ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: step; }
+.phone-sec li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: start; color: var(--ink-2); font-size: 15.5px; line-height: 1.45; }
+.phone-sec li::before { counter-increment: step; content: counter(step); width: 26px; height: 26px; border-radius: 9px; display: grid; place-items: center;
+  font-size: 13px; font-weight: 700; color: #fff; background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+.phone-sec li b { color: #fff; font-weight: 600; }
+.phone-sec code { font: 600 14px ui-monospace, "SF Mono", Menlo, monospace; color: #9cc2ff; }
+.phone-art { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: clamp(10px, 2.4vw, 22px); min-height: 300px; }
+.ph-phone { flex: none; width: 118px; height: 236px; border-radius: 24px; padding: 7px; background: #0b0e17;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .16), 0 24px 50px -18px rgba(0, 0, 0, .7); position: relative; }
+/* A light app with two cards sitting too close together: what the note is about. */
+.ph-screen { width: 100%; height: 100%; border-radius: 18px; overflow: hidden; background: #e9ecf2;
+  display: grid; grid-template-rows: auto 66px 66px 1fr; padding: 16px 9px 9px; gap: 9px; }
+.ph-screen i { display: block; height: 7px; border-radius: 4px; background: #1c2333; }
+.ph-screen .hero { border-radius: 9px; background:
+  linear-gradient(#1c2333, #1c2333) 12% 22% / 46% 5px no-repeat, linear-gradient(#c5cad6, #c5cad6) 12% 48% / 70% 4px no-repeat,
+  linear-gradient(#3d8bff, #3d8bff) 12% 80% / 36% 9px no-repeat, #fff; box-shadow: 0 0 0 1px rgba(20, 30, 60, .1), 0 2px 5px rgba(20, 30, 60, .16); }
+.ph-screen .hero + .hero { margin-top: -6px; margin-bottom: 6px; }   /* the tight gap */
+.ph-note { position: absolute; left: -14px; right: -14px; bottom: 26px; padding: 8px 10px; border-radius: 12px; font-size: 11px; line-height: 1.35;
+  color: #fff; background: rgba(30, 36, 54, .92); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 10px 24px -8px rgba(0, 0, 0, .6); }
+.ph-note .mic { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #ff4a3d; margin-right: 5px; box-shadow: 0 0 6px #ff4a3d; }
+.ph-arrow { flex: none; align-self: center; width: 34px; height: 2px; background: linear-gradient(90deg, transparent, rgba(156, 194, 255, .9));
+  position: relative; margin-bottom: 40px; }
+.ph-arrow::after { content: ""; position: absolute; right: -1px; top: -4px; border: 5px solid transparent; border-left: 7px solid rgba(156, 194, 255, .9); border-right: 0; }
+.ph-mac { flex: 1 1 auto; max-width: 270px; display: grid; gap: 8px; }
+.ph-card { border-radius: 14px; padding: 9px; background: rgba(28, 33, 48, .9); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 18px 40px -16px rgba(0, 0, 0, .7); }
+.ph-card .top { display: flex; justify-content: space-between; gap: 8px; font-size: 10.5px; font-weight: 600; color: #fff; margin-bottom: 7px; white-space: nowrap; }
+.ph-card .top span { color: var(--ink-3); font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
+.ph-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.ph-grid b { aspect-ratio: 3 / 4; border-radius: 6px; position: relative; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); background:
+  linear-gradient(#5a6377, #5a6377) 14% 12% / 50% 3px no-repeat, linear-gradient(#aeb5c4, #aeb5c4) 50% 40% / 76% 26% no-repeat,
+  linear-gradient(#aeb5c4, #aeb5c4) 50% 82% / 76% 26% no-repeat, #7d8598; }
+.ph-grid b:not(.on) { opacity: .5; }
+.ph-grid b.on { background-color: #e9ecf2; background-image: linear-gradient(#1c2333, #1c2333), linear-gradient(#fff, #fff), linear-gradient(#fff, #fff); }
+.ph-grid b.on { box-shadow: inset 0 0 0 2px #3d8bff; }
+.ph-grid b.on::after { content: "✓"; position: absolute; right: 3px; top: 2px; width: 12px; height: 12px; border-radius: 50%; font-size: 8px; line-height: 12px;
+  text-align: center; color: #fff; background: #3d8bff; }
+.ph-card .note { margin-top: 7px; font-size: 10.5px; color: var(--ink-2); }
+.ph-box { border-radius: 14px; padding: 10px 12px; font: 600 12.5px ui-monospace, "SF Mono", Menlo, monospace; color: #9cc2ff;
+  background: rgba(18, 22, 34, .9); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); white-space: nowrap; }
+.ph-box::after { content: ""; display: inline-block; width: 1.5px; height: 13px; margin-left: 2px; vertical-align: -2px; background: #9cc2ff; animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+@media (max-width: 760px) {
+  .phone-sec { grid-template-columns: minmax(0, 1fr); }
+  .phone-art { min-height: 0; gap: 8px; }
+  .ph-phone { width: 96px; height: 196px; border-radius: 20px; }
+  .ph-note { left: -6px; right: -30px; font-size: 10px; }
+  .ph-arrow { width: 18px; }
+  .ph-mac { min-width: 0; }
+}
+
+/* Privacy */
+.privacy { --r: 36px; max-width: 820px; margin: 0 auto; padding: clamp(36px, 6vw, 64px) clamp(22px, 5vw, 56px);
+  display: grid; justify-items: center; gap: 18px; text-align: center; }
+.seal { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center;
+  background: linear-gradient(160deg, rgba(36, 44, 70, .85), rgba(14, 18, 32, .9));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 0 34px -6px rgba(61, 139, 255, .6); }
+.seal svg { width: 28px; height: 28px; }
+.privacy p { margin: 0; max-width: 46ch; color: var(--ink-2); font-size: clamp(17px, 2vw, 19px); text-wrap: balance; }
+.specimen { font: 14px ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace; color: #cfd8ea; background: rgba(0, 0, 0, .3);
+  border-radius: 12px; padding: 10px 16px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+.specimen .blur { display: inline-block; filter: blur(4.5px); color: #fff; user-select: none; }
+.facts { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin: 2px 0 0; padding: 0; color: var(--ink-3); font-size: 14.5px; }
+.facts li { display: inline-flex; align-items: center; gap: 7px; }
+.facts li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #5fd38d; box-shadow: 0 0 8px #5fd38d; }
+
+.install { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; }
+.step { --r: 28px; padding: 28px; }
+.step h3 { margin: 0 0 6px; font-size: 19px; letter-spacing: -.015em; }
+.step p, .step ol { margin: 0 0 12px; color: var(--ink-2); }
+.step ol { padding-left: 20px; }
+.step li { margin: 4px 0; }
+.step b { color: var(--ink); font-weight: 600; }
+.tag { display: inline-block; vertical-align: 3px; margin-left: 8px; font-size: 11px; font-weight: 600; letter-spacing: .02em; line-height: 1.5;
+  color: #9cc2ff; background: rgba(61, 139, 255, .14); border-radius: 999px; padding: 1px 8px; }
+.cmd { position: relative; margin: 14px 0 10px; }
+.cmd code {
+  display: block; font: 13px/1.4 ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace; color: #e8eefc;
+  background: rgba(0, 0, 0, .32); border-radius: 12px; padding: 14px 46px 14px 14px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+}
+/* The line scrolls on its own and fades out before the copy icon. */
+.cmd code span { display: block; overflow-x: auto; white-space: nowrap; scrollbar-width: none;
+  -webkit-mask: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+.cmd code span::-webkit-scrollbar { display: none; }
+.copy { /* an icon inside the field, like a code block's */
+  position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
+  width: 36px; height: 36px; border: 0; border-radius: 9px; padding: 0; cursor: pointer;
+  display: grid; place-items: center; color: rgba(232, 238, 252, .6); background: transparent;
+  transition: background .15s, color .15s;
+}
+.copy:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+.copy svg { width: 17px; height: 17px; grid-area: 1 / 1; transition: opacity .15s, transform .2s var(--snap); }
+.copy .done { opacity: 0; transform: scale(.6); color: #33d16e; }
+.copy.copied .icon { opacity: 0; transform: scale(.6); }
+.copy.copied .done { opacity: 1; transform: none; }
+.copy .hint { position: absolute; right: 0; bottom: calc(100% + 6px); white-space: nowrap; font: 600 12px -apple-system, system-ui, sans-serif;
+  color: #fff; background: rgba(20, 24, 36, .95); border-radius: 6px; padding: 4px 8px; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.copy.show .hint { opacity: 1; }
+.small { font-size: 14.5px; color: var(--ink-3); }
+.link { color: #9cc2ff; text-underline-offset: 3px; }
+
+footer { padding: clamp(80px, 12vw, 140px) 16px 48px; text-align: center; color: var(--ink-3); font-size: 14px; }
+footer .sign { display: inline-flex; align-items: center; gap: 10px; color: var(--ink-2); font-weight: 600; font-size: 15px; margin-bottom: 10px; }
+footer .sign svg { width: 26px; height: 26px; }
+footer p { margin: 4px 0; }
+
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .45s var(--out), transform .45s var(--out); }
+.reveal.seen { opacity: 1; transform: none; }
+
+@media (max-width: 760px) {
+  .install, .slide { grid-template-columns: minmax(0, 1fr); }
+  .slide .demo { order: -1; }
+  .slide .pair kbd { min-width: 44px; height: 44px; font-size: 19px; }
+  .tabs button { padding: 0 12px 0 6px; font-size: 14px; }
+  .step { padding: 22px; }
+  .button { height: 52px; padding: 0 24px; font-size: 16px; }
+  .card { min-height: min(620px, calc(100svh - 160px)); }
+}
+
+/* No motion wanted: the finished picture, still. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="light" aria-hidden="true"><canvas id="mosaic"></canvas></div>
+
+<main>
+  <header class="hero">
+    <div class="card glass">
+      <div class="logo-row">
+        <div class="mark" role="img" aria-label="SnapUI">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <rect class="px" x="45.8" y="45.8" width="6.4" height="6.4" rx="1.6"/><rect class="px" x="56.8" y="45.8" width="6.4" height="6.4" rx="1.6"/><rect class="px" x="67.8" y="45.8" width="6.4" height="6.4" rx="1.6"/><rect class="px" x="45.8" y="56.8" width="6.4" height="6.4" rx="1.6"/><rect class="px" x="56.8" y="56.8" width="6.4" height="6.4" rx="1.6"/><rect class="px" x="67.8" y="56.8" width="6.4" height="6.4" rx="1.6"/><rect class="px" x="45.8" y="67.8" width="6.4" height="6.4" rx="1.6"/><rect class="px" x="56.8" y="67.8" width="6.4" height="6.4" rx="1.6"/><rect class="px" x="67.8" y="67.8" width="6.4" height="6.4" rx="1.6"/>
+            <g class="sq a"><path class="bracket" pathLength="40" d="M31 55V39a8 8 0 0 1 8-8h16"/></g>
+            <g class="sq b"><path class="bracket" pathLength="40" d="M89 65v16a8 8 0 0 1-8 8H65"/></g>
+          </svg>
+        </div>
+      </div>
+
+      <h1 class="wordmark">SnapUI</h1>
+
+      <div class="slot"><div>
+        <div class="cta">
+          <a class="button" id="download" href="https://sprouthouse.github.io/snapui-updates/download/SnapUI.dmg" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+            Download for Mac
+          </a>
+          <p class="meta" id="meta">Free · macOS 15 or later</p>
+        </div>
+      </div></div>
+
+      <p class="tagline">One keystroke from your screen to your AI agent.<br><span>Privacy-focused productivity.</span></p>
+    </div>
+    <a class="cue" href="#shortcuts" aria-label="See how it works">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </a>
+  </header>
+
+  <section id="shortcuts">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>Four shortcuts, one hand.</h2>
+        <p>They work from any app. Swipe through, or pick one to see it.</p>
+      </div>
+      <div class="tabs reveal" role="tablist" aria-label="Shortcuts">
+        <button type="button" role="tab" aria-selected="true" aria-controls="demo-dictate"><span class="pair"><kbd>⌥</kbd><kbd>D</kbd></span>Dictate</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="demo-tuck" tabindex="-1"><span class="pair"><kbd>⌥</kbd><kbd>S</kbd></span>Tuck</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="demo-scroll" tabindex="-1"><span class="pair"><kbd>⌥</kbd><kbd>W</kbd></span>Scroll</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="demo-record" tabindex="-1"><span class="pair"><kbd>⌥</kbd><kbd>R</kbd></span>Record</button>
+      </div>
+      <div class="slides reveal" id="slides">
+        <article class="slide glass" id="demo-dictate" aria-label="Dictate">
+          <div class="about">
+            <div class="pair"><kbd>⌥</kbd><kbd>D</kbd></div>
+            <h3>Dictate</h3>
+            <p class="what">The fastest way from your screen to your AI agent.</p>
+            <ul>
+              <li><b>Hold</b><span>talk about the window you're in; let go and it's sent.</span></li>
+              <li><b>Tap</b><span>pick an area; it opens large to type.</span></li>
+            </ul>
+          </div>
+          <div class="demo" data-demo="dictate" role="img" aria-label="Dictate, shown as it happens on screen"></div>
+        </article>
+        <article class="slide glass" id="demo-tuck" aria-label="Tuck">
+          <div class="about">
+            <div class="pair"><kbd>⌥</kbd><kbd>S</kbd></div>
+            <h3>Tuck</h3>
+            <p class="what">Keep a shot for later.</p>
+            <ul>
+              <li><b>Tap</b><span>pick an area; it waits at the edge until you need it.</span></li>
+            </ul>
+          </div>
+          <div class="demo" data-demo="tuck" role="img" aria-label="Tuck, shown as it happens on screen"></div>
+        </article>
+        <article class="slide glass" id="demo-scroll" aria-label="Scroll">
+          <div class="about">
+            <div class="pair"><kbd>⌥</kbd><kbd>W</kbd></div>
+            <h3>Scroll</h3>
+            <p class="what">Scroll it, get one tall shot.</p>
+            <ul>
+              <li><b>Tap</b><span>then scroll through a page or chat yourself.</span></li>
+              <li><b>Tap again</b><span>one tall shot, opened large.</span></li>
+            </ul>
+          </div>
+          <div class="demo" data-demo="scroll" role="img" aria-label="Scroll, shown as it happens on screen"></div>
+        </article>
+        <article class="slide glass" id="demo-record" aria-label="Record">
+          <div class="about">
+            <div class="pair"><kbd>⌥</kbd><kbd>R</kbd></div>
+            <h3>Record</h3>
+            <p class="what">Record your screen as a video.</p>
+            <ul>
+              <li><b>Tap</b><span>record an area; it waits at the edge.</span></li>
+              <li><b>Hold</b><span>record the window; let go and it's sent.</span></li>
+            </ul>
+          </div>
+          <div class="demo" data-demo="record" role="img" aria-label="Record, shown as it happens on screen"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="phone">
+    <div class="wrap">
+      <div class="phone-sec glass reveal">
+        <div>
+          <h2>From your phone, too.</h2>
+          <p class="lead">Capture, dictate, send. It lands in your sessions, transcripts included.</p>
+          <ol>
+            <li><span><b>Send it from SnapUI Mobile.</b> It's now in SnapUI on your desktop.</span></li>
+            <li><span><b>Type <code>/snap</code> in Claude.</b> The shot it will bring in shows right above the message box.</span></li>
+            <li><span><b>↑ ↓ to pick another, or drag several in.</b> Their notes follow, numbered like the images.</span></li>
+          </ol>
+        </div>
+        <div class="phone-art" role="img" aria-label="A phone screenshot with a spoken note arrives on the Mac, where typing /snap above the message box shows it, ready to drag in">
+          <div class="ph-phone">
+            <div class="ph-screen"><i style="width:60%"></i><div class="hero"></div><div class="hero"></div><span></span></div>
+            <div class="ph-note"><span class="mic"></span>Need padding between the two cards</div>
+          </div>
+          <div class="ph-arrow" aria-hidden="true"></div>
+          <div class="ph-mac" aria-hidden="true">
+            <div class="ph-card">
+              <div class="top">2 picked <span>chefina · 2 h ago</span></div>
+              <div class="ph-grid"><b></b><b class="on"></b><b class="on"></b><b></b><b></b><b></b><b></b><b></b></div>
+              <div class="note">1. Need padding between the two cards<br>2. Match the blue</div>
+            </div>
+            <div class="ph-box">/snap chefina</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap">
+      <div class="privacy glass reveal">
+        <div class="seal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15.5" r="1.2" fill="#fff" stroke="none"/></svg>
+        </div>
+        <h2>Privacy first.</h2>
+        <p>Your captures stay local, and no data is collected. API keys, emails and card numbers are blurred before anything is sent.</p>
+        <div class="specimen" aria-label="An API key, blurred">API_KEY = <span class="blur" aria-hidden="true">sk-proj-7Hq2bX9fZ</span></div>
+        <ul class="facts"><li>Text read on your Mac</li><li>No account</li><li>No analytics</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>Install in a minute.</h2>
+        <p>Free, for macOS 15 or later.</p>
+      </div>
+      <div class="install">
+        <div class="step glass reveal">
+          <h3>One line in Terminal <span class="tag">Recommended</span></h3>
+          <p>Open <b>Terminal</b> (Applications → Utilities), paste this and press Return:</p>
+          <div class="cmd"><code id="cmd"><span>curl -fsSL https://sprouthouse.github.io/snapui-updates/install.sh | bash</span></code><button class="copy" id="copy" type="button" aria-label="Copy"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" stroke-linecap="round"/></svg><svg class="done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 12.5 4.2 4.2 8.8-9.4"/></svg><span class="hint">Copied</span></button></div>
+          <p class="small">It downloads the latest SnapUI, checks it, puts it in Applications and opens it. No security warning.</p>
+        </div>
+        <div class="step glass reveal">
+          <h3>Or the disk image</h3>
+          <p>Download <a class="link" href="https://sprouthouse.github.io/snapui-updates/download/SnapUI.dmg">SnapUI.dmg</a> and drag SnapUI into Applications. SnapUI isn't sold through Apple, so the first time:</p>
+          <ol>
+            <li>Click <b>Done</b> on the message that appears.</li>
+            <li>Open <b>System Settings → Privacy &amp; Security</b>.</li>
+            <li>Click <b>Open Anyway</b> next to SnapUI.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="sign">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#141a2b"/><rect x=".5" y=".5" width="119" height="119" rx="29.5" fill="none" stroke="rgba(255,255,255,.14)"/><g fill="#33d16e"><rect x="45.6" y="45.6" width="6.8" height="6.8" rx="1.7"/><rect x="56.6" y="45.6" width="6.8" height="6.8" rx="1.7"/><rect x="67.6" y="45.6" width="6.8" height="6.8" rx="1.7"/><rect x="45.6" y="56.6" width="6.8" height="6.8" rx="1.7"/><rect x="56.6" y="56.6" width="6.8" height="6.8" rx="1.7"/><rect x="67.6" y="56.6" width="6.8" height="6.8" rx="1.7"/><rect x="45.6" y="67.6" width="6.8" height="6.8" rx="1.7"/><rect x="56.6" y="67.6" width="6.8" height="6.8" rx="1.7"/><rect x="67.6" y="67.6" width="6.8" height="6.8" rx="1.7"/></g><path d="M31 55V39a8 8 0 0 1 8-8h16M89 65v16a8 8 0 0 1-8 8H65" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>
+    SnapUI
+  </div>
+  <p>Made by SproutHouse.</p>
+</footer>
+
+<script>
+// On a phone there's nothing to install yet: say where it goes.
+if (/iPhone|iPad|Android/.test(navigator.userAgent)) {
+  document.getElementById('meta').textContent = 'Free · for your Mac, macOS 15 or later';
+}
+
+// After the download starts, say what comes next (once).
+document.getElementById('download').addEventListener('click', () => {
+  document.getElementById('meta').innerHTML = 'Open it and drag SnapUI to Applications. <a href="#install">First launch help</a>';
+});
+
+document.getElementById('copy').addEventListener('click', async e => {
+  const button = e.currentTarget;
+  const hint = button.querySelector('.hint');
+  try { await navigator.clipboard.writeText(document.getElementById('cmd').textContent); hint.textContent = 'Copied'; button.classList.add('copied'); }
+  catch { getSelection().selectAllChildren(document.getElementById('cmd')); hint.textContent = 'Press ⌘C'; }
+  button.classList.add('show');
+  clearTimeout(button.timer); button.timer = setTimeout(() => button.classList.remove('copied', 'show'), 1600);
+});
+
+// Sections ease in as they scroll into view.
+const seen = new IntersectionObserver(entries => entries.forEach(entry => {
+  if (entry.isIntersecting) { entry.target.classList.add('seen'); seen.unobserve(entry.target); }
+}), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; seen.observe(el); });
+</script>
+<script>
+// The welcome's four demos, as the app draws them (Sources/SnapUI/OnboardingDemos.swift):
+// each frame is a function of time on a 330 × 262 "desk", your window on the left and your
+// AI app on the right, so they loop without state. Same timings as the app.
+(() => {
+  const W = 330, H = 262;
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const seg = (t, a, b) => ease(clamp((t - a) / (b - a)));
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const R = (x, y, w, h) => ({ x, y, w, h });
+  const mix = (a, b, p) => R(lerp(a.x, b.x, p), lerp(a.y, b.y, p), lerp(a.w, b.w, p), lerp(a.h, b.h, p));
+  const grow = (r, d) => R(r.x - d, r.y - d, r.w + 2 * d, r.h + 2 * d);
+  const RED = '255, 69, 59', BLUE = '69, 140, 255', GREEN = '51, 209, 110';
+
+  function el(tag, cls, parent, html) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const place = (e, r) => Object.assign(e.style, { left: r.x + 'px', top: r.y + 'px', width: Math.max(r.w, 0) + 'px', height: Math.max(r.h, 0) + 'px' });
+  const at = (e, x, y) => Object.assign(e.style, { left: x + 'px', top: y + 'px' });
+  const fade = (e, o) => { e.style.opacity = o; };
+  const text = (e, s) => { if (e.textContent !== s) e.textContent = s; };
+
+  const POINTER = '<svg class="ptr" viewBox="0 0 15 22"><path d="M1.5 1.5v16.2l4-3.9 2.6 6 2.5-1.1-2.6-5.9h5.5z" fill="#000" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+  const MIC = '<svg class="mic" viewBox="0 0 8 11"><rect x="2" y="0" width="4" height="7" rx="2" fill="currentColor"/><path d="M.8 5.2a3.2 3.2 0 0 0 6.4 0M4 8.4V10.6" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>';
+  const BUBBLE = '<svg class="cc" viewBox="0 0 10 10"><path d="M1 2a1.3 1.3 0 0 1 1.3-1.3h5.4A1.3 1.3 0 0 1 9 2v3.6a1.3 1.3 0 0 1-1.3 1.3H4.4L2.2 8.8V6.9A1.3 1.3 0 0 1 1 5.6z" fill="none" stroke="currentColor" stroke-width=".9"/><path d="M3 3.2h4M3 4.8h2.6" stroke="currentColor" stroke-width=".8" stroke-linecap="round"/></svg>';
+  const DOWN = '<svg viewBox="0 0 12 12" width="11" height="11"><circle cx="6" cy="6" r="6" fill="#fff"/><path d="M6 3v5.2M3.6 6 6 8.4 8.4 6" fill="none" stroke="#1c1c1c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  // ── The pieces every demo uses ────────────────────────────────────────────────────
+  function miniWin(parent, dark) {
+    const root = el('div', 'win' + (dark ? ' dark' : ''), parent, '<div class="tl"><i></i><i></i><i></i></div><div class="body"></div>');
+    return { root, body: root.lastChild };
+  }
+  /** The keys at the bottom left, pressed while held, with what's happening beside them. */
+  function keys(parent, labels) {
+    const root = el('div', 'keys', parent, labels.map(k => `<span class="cap">${k}</span>`).join('') + '<span class="lbl"></span>');
+    const caps = [...root.querySelectorAll('.cap')], lbl = root.lastChild;
+    return { root, set(down, label) { caps.forEach(c => c.classList.toggle('down', down)); text(lbl, label); } };
+  }
+  function pointer(parent) { return el('div', 'c', parent, POINTER); }
+
+  /** The Dictate shot: a design and its build side by side, the build's spacing too tight, marked. */
+  function designShot(parent) {
+    const card = (label, gap, pad) => `<div class="dcard"><em>${label}</em><div class="dbox" style="padding:${pad}px">` +
+      `<i class="h"></i><i class="l" style="margin-top:${gap}px"></i><i class="l s"></i><i class="btn" style="margin-top:${gap}px"></i></div></div>`;
+    return el('div', 'a design', parent, card('DESIGN', 9, 8) + card('BUILD', 3, 3) + '<i class="redline"></i>');
+  }
+  /** A landing page in a design tool: a purple hero with a headline and a faint button. */
+  function landing(parent) {
+    return el('div', 'a landing', parent, '<div class="dots"><i></i><i></i><i></i></div><b>Plan trips<br>in minutes</b>' +
+      '<p>Your itinerary, budget and bookings in one place.</p><span>Get started</span>');
+  }
+  /** A long chat: your messages on the right, the assistant's on the left. */
+  function chatPage(parent) {
+    let rows = '';
+    for (let i = 0; i < 16; i++) {
+      const mine = i % 3 === 0;
+      rows += `<div class="row${mine ? ' mine' : ''}"><div class="bub"><i style="width:${46 + (i * 29) % 50}px"></i>` +
+        (mine ? '' : `<i style="width:${30 + (i * 17) % 40}px"></i>`) + '</div></div>';
+    }
+    return el('div', 'a chatpage', parent, rows);
+  }
+  /** A settings panel whose Dark mode switch is flipped during the recording. */
+  function settings(parent) {
+    return el('div', 'a settings', parent, '<b>Appearance</b>' +
+      ['Dark mode', 'Reduce motion', 'Large text'].map((n, i) => `<div class="opt"><span>${n}</span><i class="sw${i ? '' : ' first'}"></i></div>`).join(''));
+  }
+
+  /** The send capsule's light: two blue flashes, the second dimmer, then green held (SendConfirm.glow). */
+  function glow(t) {
+    const flash = (s, peak) => {
+      if (t < s) return 0;
+      const u = t - s;
+      return u < .12 ? peak * (1 - Math.pow(1 - u / .12, 2)) : peak * Math.exp(-(u - .12) / .3);
+    };
+    if (t < 2.1) return { green: false, level: flash(.15, 1) + flash(1.15, .5) };
+    const u = t - 2.15;
+    return { green: true, level: u < 0 ? 0 : u < .18 ? 1 - Math.pow(1 - u / .18, 2) : 1 };
+  }
+
+  const QUESTION = 'Make the build match the design spacing.';
+
+  const DEMOS = {
+    // Hold: the window lifts and the bar glows red while you talk. Let go and it shrinks into
+    // the send capsule, which flashes blue twice and turns green; then it lands in your AI app.
+    dictate: {
+      length: 11, still: 6,
+      build(d) {
+        const o = {};
+        o.chat = el('div', 'a chat', d, '<div class="hello"><small>Your AI agent</small><span>Hi! What can I help with?</span></div>');
+        o.msg = el('div', 'a msg', o.chat);
+        const shot = miniWin(o.msg);
+        shot.root.classList.add('inmsg');
+        designShot(shot.body).style.transform = `scale(${76.16 / 182})`;
+        el('p', '', o.msg, QUESTION);
+        o.typing = el('div', 'a typing', o.chat, '<i></i><i></i><i></i>');
+        o.reply = el('div', 'a reply', o.chat, 'Done: 24 px gap, 16 px padding…');
+        o.dim = el('div', 'a dim', d);
+        o.glow = el('div', 'a barglow', d);
+        o.bar = el('div', 'a dbar', d, `<div class="r1">${MIC}<span>Checkout · Figma</span><span class="wave">${'<i></i>'.repeat(6)}</span></div>` +
+          '<div class="r2"><span class="typed"></span><b class="go">↑</b></div>');
+        o.wave = [...o.bar.querySelectorAll('.wave i')];
+        o.typed = o.bar.querySelector('.typed');
+        o.cap = el('div', 'a capsule', d, `<span class="slot"></span><span class="arr">→</span><span class="logo">✳</span>` +
+          `<span class="dest"><b>Your AI agent</b><small>Active conversation</small></span>${BUBBLE}<span class="send">Send <span class="k">⏎</span></span><i class="ring"></i>`);
+        o.ring = o.cap.querySelector('.ring');
+        o.hint = el('div', 'c hint', d, 'any key stops the timer');
+        at(o.hint, 165, 175);
+        o.win = miniWin(d);
+        o.shot = designShot(o.win.body);
+        o.keys = keys(d, ['⌥', 'D']);
+        return o;
+      },
+      frame(o, t) {
+        const rest = R(12, 14, 182, 140), big = R(44, 12, 242, 152), bar = R(56, 172, 218, 46), chat = R(202, 14, 116, H - 28);
+        const capsule = R(34, 185, 262, 36), thumb = R(40, 190, 40, 26);
+        const msgTop = chat.y + 46, into = R(chat.x + chat.w * .24 - 2, msgTop + 2, chat.w * .76 - 6, 42);
+        const down = t > .5 && t < 4.3, on = t > 1.4 && t < 4.3, resting = t > 1.1 && t <= 1.4;
+        const capsuleAt = 4.8, send = 7.8;
+        const lift = seg(t, .75, 1.3), shrink = seg(t, 4.35, 4.85), fly = seg(t, send, send + .6);
+        const up = lift * (1 - seg(t, send, send + .4));
+        let win = mix(mix(mix(rest, big, lift), thumb, shrink), into, fly);
+        if (t >= send + .6) win = rest;
+        const barIn = seg(t, 1.05, 1.4) * (1 - seg(t, 4.35, 4.65));
+        const capIn = seg(t, 4.45, 4.8) * (1 - seg(t, send, send + .3));
+        const lit = glow(t - capsuleAt);
+        const g = t >= send ? 1 : t >= capsuleAt ? lit.level : 0;
+        const tint = t >= send || lit.green ? GREEN : BLUE;
+        const typed = QUESTION.slice(0, Math.floor(clamp((t - 1.7) / 2.2) * QUESTION.length));
+        const landed = t >= send + .55 && t < this.length - .3;
+
+        place(o.chat, chat);
+        o.msg.style.transform = `translateY(${(1 - seg(t, send + .55, send + .85)) * 6}px)`;
+        fade(o.msg, landed ? 1 : 0);
+        const answering = t > send + .9 && landed;
+        fade(o.typing, answering && t < send + 1.8 ? 1 : 0);
+        fade(o.reply, answering && t >= send + 1.8 ? 1 : 0);
+        [...o.typing.children].forEach((dot, i) => fade(dot, .3 + .7 * Math.abs(Math.sin(t * 5 + i))));
+        fade(o.dim, .42 * up);
+
+        o.glow.style.background = `radial-gradient(closest-side, rgba(${on ? RED : BLUE}, .95), transparent)`;
+        fade(o.glow, (resting ? .7 : on ? .8 + .2 * Math.sin(t * 8) : 0) * barIn);
+        place(o.bar, bar);
+        o.bar.style.transform = `translateY(${(1 - seg(t, 1.05, 1.4)) * 8}px)`;
+        fade(o.bar, barIn);
+        o.bar.classList.toggle('on', on);
+        o.wave.forEach((b, i) => { b.style.height = (on ? 3 + 8 * Math.abs(Math.sin(t * 7 + i * 1.3)) : 2) + 'px'; });
+        fade(o.wave[0].parentNode, on ? 1 : 0);
+        text(o.typed, typed ? typed + (on ? '|' : '') : on ? 'Listening…' : 'Dictate…');
+        o.typed.classList.toggle('empty', !typed);
+
+        place(o.cap, capsule);
+        o.cap.style.transform = `translateY(${(1 - seg(t, 4.45, 4.8)) * 8 - seg(t, send, send + .3) * 10}px)`;
+        fade(o.cap, capIn);
+        o.ring.style.borderColor = `rgba(${tint}, ${.95 * g})`;
+        o.ring.style.boxShadow = `0 0 ${1.5 + 5 * g}px rgba(${tint}, ${.6 * g}), 0 ${3 * g}px ${5 + 9 * g}px rgba(${tint}, ${.4 * g})`;
+        fade(o.hint, capIn);
+
+        place(o.win.root, win);
+        o.shot.style.transform = `scale(${win.w / 182})`;
+        const u = up * (1 - shrink);
+        o.win.root.style.boxShadow = `0 ${3 + 9 * u}px ${16 + 40 * u}px rgba(0, 0, 0, ${.25 + .3 * u})`;
+        fade(o.win.root, t < send + .6 ? 1 : seg(t, send + .85, send + 1.35));
+        o.keys.set(down, down ? 'HOLDING' : t >= 4.3 && t < 5.2 ? 'LET GO' : 'HOLD');
+        fade(o.keys.root, t >= 4.6 && t < send + .4 ? 0 : 1);
+      },
+    },
+
+    // Tap: drag over part of the window, a flash, and the shot tucks into the screen's edge;
+    // the pointer reaches it and it slides out bigger.
+    tuck: {
+      length: 6.4, still: 3.6,
+      build(d) {
+        const o = {};
+        o.win = miniWin(d);
+        o.win.root.classList.add('lift');
+        place(o.win.root, R(16, 16, 210, 160));
+        landing(o.win.body);
+        o.dims = [0, 1, 2, 3].map(() => el('div', 'a seldim', d));
+        o.sel = el('div', 'a sel', d);
+        o.flash = el('div', 'a flash', d);
+        o.card = el('div', 'a shotcard', d);
+        o.cardIn = el('div', 'a cardin', o.card);
+        Object.assign(landing(o.cardIn).style, { left: '-8px', top: '-32px' });
+        o.ptr = pointer(d);
+        o.keys = keys(d, ['⌥', 'S']);
+        return o;
+      },
+      frame(o, t) {
+        const win = R(16, 16, 210, 160), sel0 = R(24, 48, 6, 6), sel1 = R(24, 48, 140, 72);
+        const tuck = R(W - 46, 150, 92, 50), out = R(W - 142, 136, 134, 74);
+        const f = seg(t, 1.6, 2.4), hov = seg(t, 3.2, 3.5) * (1 - seg(t, 4.9, 5.2));
+        const card = mix(mix(sel1, tuck, f), out, hov);
+        const p1 = { x: lerp(164, W - 30, seg(t, 2.6, 3.2)), y: lerp(120, 172, seg(t, 2.6, 3.2)) };
+        const back = seg(t, 4.9, 5.7);
+        const p = t < 1.4 ? { x: sel0.x + sel1.w * seg(t, .5, 1.3), y: sel0.y + sel1.h * seg(t, .5, 1.3) }
+                          : { x: lerp(p1.x, 164, back), y: lerp(p1.y, 120, back) };
+        // The area being picked: dimmed outside, as macOS's own selection does.
+        const picking = t > .5 && t < 1.5, r = mix(sel0, sel1, seg(t, .5, 1.3));
+        [R(win.x, win.y, win.w, r.y - win.y), R(win.x, r.y + r.h, win.w, win.y + win.h - r.y - r.h),
+         R(win.x, r.y, r.x - win.x, r.h), R(r.x + r.w, r.y, win.x + win.w - r.x - r.w, r.h)]
+          .forEach((rect, i) => { place(o.dims[i], rect); fade(o.dims[i], picking ? 1 : 0); });
+        place(o.sel, r);
+        fade(o.sel, picking ? 1 : 0);
+        fade(o.flash, t > 1.45 && t < 1.7 ? Math.max(0, .35 * (1 - Math.abs(t - 1.57) / .13)) : 0);
+        // The shot: just the part picked, framed like a card at the edge.
+        place(o.card, card);
+        o.cardIn.style.transform = `scale(${card.w / sel1.w}, ${card.h / sel1.h})`;
+        fade(o.card, t < 1.6 ? 0 : hov > 0 ? 1 : .62 + .38 * (1 - f));
+        at(o.ptr, p.x + 5, p.y + 8);
+        o.keys.set(t > .2 && t < .45, 'TAP');
+      },
+    },
+
+    // Tap, and a blue line shows what's being captured; you scroll through the chat yourself
+    // while one tall shot builds beside it; tap again and it opens large.
+    scroll: {
+      length: 8.4, still: 3.2,
+      build(d) {
+        const o = {};
+        o.win = miniWin(d);
+        o.win.root.classList.add('lift');
+        place(o.win.root, R(16, 16, 176, 200));
+        o.page = chatPage(o.win.body);
+        o.ring = el('div', 'a ring blue', d);
+        place(o.ring, grow(R(16, 16, 176, 200), 3));
+        o.pill = el('div', 'c pill', d, DOWN + '<span></span>');
+        at(o.pill, 104, 198);
+        o.pillText = o.pill.lastChild;
+        o.ptr = el('div', 'c ptrgroup', d, POINTER + '<b class="ud">↕</b>');
+        o.ud = o.ptr.lastChild;
+        o.dim = el('div', 'a dim', d);
+        o.tall = el('div', 'a tall', d);
+        o.tallPage = chatPage(o.tall);
+        o.note = el('div', 'c note', d, 'One tall shot');
+        at(o.note, W - 66, H - 14);
+        o.keys = keys(d, ['⌥', 'W']);
+        return o;
+      },
+      frame(o, t) {
+        // Scrolled by hand: a few pushes of different sizes, not one smooth glide.
+        const p = .22 * seg(t, 1, 1.7) + .3 * seg(t, 1.9, 2.8) + .18 * seg(t, 3, 3.6) + .3 * seg(t, 3.8, 4.6);
+        const scrolling = t > .9 && t < 4.7, watching = t > .5 && t < 5.2;
+        const open = seg(t, 5.2, 5.9) * (1 - seg(t, 7.8, 8.2));
+        const win = R(16, 16, 176, 200), shot = R(W - 112, 16, 92, 26 + 196 * p), large = R(W / 2 - 64, 12, 128, 214);
+        const frames = 1 + Math.round(p * 7);
+        o.page.style.transform = `translateY(${-230 * p}px)`;
+        fade(o.ring, watching ? 1 : 0);
+        text(o.pillText, frames > 1 ? `Scrolling · ${frames} · ⌥W to finish` : 'Scroll through it · ⌥W to finish');
+        fade(o.pill, watching ? 1 : 0);
+        at(o.ptr, win.x + win.w / 2 + 5, win.y + win.h / 2 + 8 + (scrolling ? Math.sin(t * 9) * 2 : 0));
+        fade(o.ud, scrolling ? 1 : 0);
+        fade(o.ptr, t < 5.2 ? 1 : 0);
+        fade(o.dim, .42 * open);
+        place(o.tall, mix(shot, large, open));
+        o.tallPage.style.transform = `scale(${.52 + .2 * open})`;
+        o.tall.style.boxShadow = `0 ${3 + 6 * open}px ${14 + 24 * open}px rgba(0, 0, 0, ${.3 + .2 * open})`;
+        fade(o.tall, t > .9 ? 1 : 0);
+        fade(o.note, seg(t, 4, 4.3) * (1 - seg(t, 5, 5.3)));
+        o.keys.set((t > .2 && t < .45) || (t > 4.9 && t < 5.15), t < 4.8 ? 'TAP' : 'TAP AGAIN');
+        fade(o.keys.root, t < 5.6 ? 1 : 0);
+      },
+    },
+
+    // Tap: a red frame records while the pointer flips Dark mode; tap again and the recording
+    // lands at the edge with its length and a play badge.
+    record: {
+      length: 6.6, still: 2.6,
+      build(d) {
+        const o = {};
+        o.win = miniWin(d);
+        o.win.root.classList.add('lift');
+        place(o.win.root, R(16, 16, 210, 160));
+        o.panel = settings(o.win.body);
+        o.ring = el('div', 'a ring red', d);
+        place(o.ring, grow(R(16, 16, 210, 160), 4));
+        o.pill = el('div', 'c pill', d, '<i class="rdot"></i><span class="time"></span><span class="stop">Stop</span>');
+        at(o.pill, 121, 198);
+        o.dot = o.pill.querySelector('.rdot');
+        o.time = o.pill.querySelector('.time');
+        o.click = el('div', 'c click', d);
+        o.ptr = pointer(d);
+        o.card = el('div', 'a shotcard rec', d);
+        o.cardIn = el('div', 'a cardin', o.card);
+        settings(o.cardIn).classList.add('dark');
+        el('div', 'play', o.card, '▶');
+        el('div', 'a dur', o.card, '▶ 0:03');
+        o.keys = keys(d, ['⌥', 'R']);
+        return o;
+      },
+      frame(o, t) {
+        const win = R(16, 16, 210, 160);
+        const rec = t > .4 && t < 3.8, dark = t > 2 && t < 4.6, f = seg(t, 3.9, 4.7);
+        const p = { x: lerp(90, 196, seg(t, .8, 1.8)), y: lerp(140, 64, seg(t, .8, 1.8)) };
+        const click = t > 1.9 && t < 2.3;
+        o.win.root.classList.toggle('dark', dark);
+        o.panel.classList.toggle('dark', dark);
+        fade(o.ring, rec ? .75 + .25 * Math.sin(t * 6) : 0);
+        fade(o.dot, .6 + .4 * Math.sin(t * 6));
+        text(o.time, `0:0${Math.min(3, Math.floor(clamp(t - .4, 0, 3.4)))}`);
+        fade(o.pill, rec ? 1 : 0);
+        at(o.click, p.x, p.y);
+        o.click.classList.toggle('on', click);
+        at(o.ptr, p.x + 5, p.y + 8);
+        fade(o.ptr, rec ? 1 : 0);
+        // The recording at the edge: its first frame, a play badge and its length.
+        place(o.card, mix(R(win.x, win.y + 14, 210, 146), R(W - 48, 150, 92, 58), f));
+        o.cardIn.style.transform = `scale(${lerp(1, 92 / 210, f)}, ${lerp(1, 58 / 146, f)})`;
+        fade(o.card, t < 3.9 ? 0 : 1);
+        o.keys.set((t > .2 && t < .45) || (t > 3.6 && t < 3.85), t < 3.5 ? 'TAP' : 'TAP AGAIN');
+      },
+    },
+  };
+
+  // ── Slides: swipe, or pick a shortcut; only the one showing plays ──────────────────
+  const slides = document.getElementById('slides');
+  const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
+  if (!slides) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const stages = [...slides.querySelectorAll('.demo')].map(box => {
+    const demo = DEMOS[box.dataset.demo];
+    const desk = el('div', 'desk', box);
+    const parts = demo.build(desk);
+    demo.frame(parts, demo.still);
+    return { box, desk, demo, parts, start: 0 };
+  });
+  const fit = () => stages.forEach(s => {
+    const k = s.box.clientWidth / W;
+    s.desk.style.transform = `scale(${k})`;
+    s.box.style.borderRadius = 14 * k + 'px';
+  });
+  new ResizeObserver(fit).observe(slides);
+  fit();
+
+  let active = 0, inView = false, raf = 0;
+  function run() {
+    cancelAnimationFrame(raf);
+    raf = 0;
+    const s = stages[active];
+    if (still.matches) return s.demo.frame(s.parts, s.demo.still);
+    if (!inView || document.hidden) return;
+    const loop = now => { s.demo.frame(s.parts, ((now - s.start) / 1000) % s.demo.length); raf = requestAnimationFrame(loop); };
+    raf = requestAnimationFrame(loop);
+  }
+  function select(i) {
+    if (i === active) return;
+    stages[active].demo.frame(stages[active].parts, stages[active].demo.still);
+    active = i;
+    stages[i].start = performance.now();
+    tabs.forEach((tab, j) => { tab.setAttribute('aria-selected', j === i); tab.tabIndex = j === i ? 0 : -1; });
+    run();
+  }
+  const step = () => slides.clientWidth + parseFloat(getComputedStyle(slides).columnGap || 0);
+  const go = i => slides.scrollTo({ left: i * step(), behavior: still.matches ? 'auto' : 'smooth' });
+
+  let pending = 0;
+  slides.addEventListener('scroll', () => {
+    cancelAnimationFrame(pending);
+    pending = requestAnimationFrame(() => select(Math.max(0, Math.min(stages.length - 1, Math.round(slides.scrollLeft / step())))));
+  }, { passive: true });
+  slides.addEventListener('scrollend', () => select(Math.round(slides.scrollLeft / step())));
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => go(i));
+    tab.addEventListener('keydown', e => {
+      const next = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -1;
+      if (next < 0 || next >= tabs.length) return;
+      e.preventDefault();
+      tabs[next].focus();
+      go(next);
+    });
+  });
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && !inView) stages[active].start = performance.now();
+    inView = entry.isIntersecting;
+    run();
+  }, { threshold: .3 }).observe(slides);
+  document.addEventListener('visibilitychange', run);
+  still.addEventListener('change', run);
+})();
+</script>
+
+<script>
+/* The backdrop. Behind the hero: a wall of wireframe screenshots in two layers (a soft one far
+   back, a sharper one in front) that open with the logo's own beat: blue, softer blue,
+   then a gentler green. Nothing follows the pointer. Below the hero it melts into big soft
+   pixels of muted desktop colour and slows down, so it stays out of the way. */
+(() => {
+  const cv = document.getElementById('mosaic'), c = cv.getContext('2d'), light = cv.parentElement;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const BLUE = [69, 143, 255], GREEN = [51, 209, 110];
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * Math.min(1, Math.max(0, t))));
+
+  // ── the wireframe screenshots, drawn once each ──
+  const TW = 240, TH = 156;
+  const rr = (g, x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
+  const rows = (g, x, y, ws, h, gap) => ws.forEach((w, i) => { rr(g, x, y + i * gap, w, h, h / 2); g.fill(); });
+  const SHAPES = [
+    g => rows(g, 16, 34, [150, 190, 120, 170, 90], 8, 20),
+    g => { g.globalAlpha *= .9; g.fillRect(0, 18, 58, TH); rr(g, 72, 32, 152, 46, 6); g.fill(); rr(g, 72, 88, 70, 52, 6); g.fill(); rr(g, 154, 88, 70, 52, 6); g.fill(); },
+    g => [38, 70, 52, 96, 80, 110, 64].forEach((h, i) => { rr(g, 22 + i * 29, 140 - h, 18, h, 4); g.fill(); }),
+    g => { rr(g, 16, 32, 120, 26, 12); g.fill(); rr(g, 104, 66, 120, 26, 12); g.fill(); rr(g, 16, 100, 150, 26, 12); g.fill(); },
+    g => { rr(g, 60, 34, 120, 14, 7); g.fill(); rr(g, 40, 58, 160, 8, 4); g.fill(); rr(g, 90, 82, 60, 22, 11); g.fill(); [16, 88, 160].forEach(x => { rr(g, x, 118, 64, 26, 6); g.fill(); }); },
+    g => rows(g, 16, 32, [60, 130, 110, 150, 80, 40, 120, 96], 6, 14),
+  ];
+  const tile = (i, scale) => {
+    const t = document.createElement('canvas'); t.width = TW * scale; t.height = TH * scale; const g = t.getContext('2d'); g.scale(scale, scale);
+    g.save(); rr(g, 0, 0, TW, TH, 12); g.clip();
+    g.fillStyle = 'rgba(255,255,255,.10)'; g.fillRect(0, 0, TW, TH); g.fillStyle = 'rgba(255,255,255,.16)'; g.fillRect(0, 0, TW, 18);
+    g.fillStyle = '#fff'; [0, 1, 2].forEach(k => { g.beginPath(); g.arc(12 + k * 11, 9, 3.2, 0, 7); g.fill(); });
+    g.globalAlpha = .55; SHAPES[i](g); g.restore();
+    g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 1.5; rr(g, .75, .75, TW - 1.5, TH - 1.5, 12); g.stroke();
+    return t;
+  };
+  const front = SHAPES.map((_, i) => tile(i, 1));
+  const back = SHAPES.map((_, i) => tile(i, .22));   // tiny, so stretched it comes out soft: the far layer
+
+  // The send capsule's rhythm, as the logo plays it: blue flash, softer blue, green that holds, then lets go.
+  const pulse = t => {
+    const flash = (s, p) => { if (t < s) return 0; const u = t - s; return u < .12 ? p * (1 - (1 - u / .12) ** 2) : p * Math.exp(-(u - .12) / .3); };
+    if (t < 2.1) return [BLUE, flash(.15, 1) + flash(1.15, .5)];
+    const u = t - 2.15; if (u < 0) return [GREEN, 0];
+    return [GREEN, .45 * (u < .18 ? 1 - (1 - u / .18) ** 2 : 1) * (u < .7 ? 1 : Math.max(0, 1 - (u - .7) / 1.1))];
+  };
+  // ── the soft pixels below the hero ──
+  const tiny = document.createElement('canvas'), tc = tiny.getContext('2d');
+  const pal = [[22,26,38],[28,33,48],[18,22,32],[34,40,58],[40,46,64],[24,30,52],[30,52,92],[26,70,58]];
+  let W, H, s, cols, rowsN, tiles, last = 0, clock = 0, soft = 0;
+  const born = performance.now() + 1000;   // the logo's grid starts its beat a second in
+  const fit = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    s = Math.max(28, Math.min(64, W / 22)); cols = Math.ceil(W / s) + 1; rowsN = Math.ceil(H / s) + 1;
+    tiny.width = cols; tiny.height = rowsN;
+    tiles = Array.from({ length: cols * rowsN }, () => { const r = Math.random(); return [r < .03 ? 6 : r < .045 ? 7 : Math.floor(Math.random() * 6), Math.random() * 20]; });
+    draw(performance.now());
+  };
+
+  const wallLayer = (far, since, fade) => {
+    const n = Math.round((W > 900 ? 6 : W > 520 ? 5 : 3) * (far ? 1.35 : 1)), gap = Math.max(8, W * .012);
+    const tw = (W + gap) / n - gap, th = tw * TH / TW, pitch = th + gap, maxd = Math.hypot(W, H) / 2;
+    const oy = -scrollY * (far ? .12 : .25), set = far ? back : front;   // the layers part a little as you scroll
+    for (let j = -1; j < Math.ceil((H + gap) / pitch) + 3; j++) for (let i = -1; i <= n; i++) {
+      const x = i * (tw + gap) + (j % 2 ? (tw + gap) / 2 : 0), y = j * pitch - th * .35 + oy;
+      const [col, level] = pulse(since - Math.hypot(x + tw / 2 - W / 2, y + th / 2 - H / 2) / maxd * .28), pl = level * (far ? .2 : .4);
+      const type = (((i + 2) * 7 + j * 13 + (far ? 3 : 0)) % 6 + 6) % 6;
+      c.globalAlpha = Math.min(1, .12 * (far ? .55 : 1) + pl * .25) * fade; c.drawImage(set[type], x, y, tw, th);
+      if (pl > .01) { c.globalAlpha = pl * .18 * fade; c.fillStyle = `rgb(${col})`; rr(c, x, y, tw, th, tw * .05); c.fill(); }
+    }
+  };
+  const colour = (k, ph) => {
+    const f = Math.max(0, Math.sin(clock * .5 + ph) - .97) * 18 * .4;
+    return f > 0 ? pal[k].map((v, n) => Math.round(v + ([69, 143, 255][n] - v) * f)) : pal[k];
+  };
+  const draw = now => {
+    soft = Math.min(1, Math.max(0, (scrollY - H * .3) / (H * .5)));
+    light.style.setProperty('--soft', soft);
+    c.clearRect(0, 0, W, H);
+    if (soft < 1) {   // the wall, behind the hero
+      const since = still.matches ? 99 : (now - born) / 1000, fade = 1 - soft;
+      wallLayer(true, since, fade);
+      wallLayer(false, since, fade);
+      c.globalAlpha = fade;   // deepest behind the card, darker again at the edges
+      const g = c.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * .72);
+      g.addColorStop(0, 'rgba(5,6,10,.6)'); g.addColorStop(.55, 'rgba(5,6,10,.15)'); g.addColorStop(1, 'rgba(5,6,10,.85)');
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+    }
+    if (soft > 0) {   // one pixel per tile, stretched with smoothing: a screenshot far out of focus
+      for (let j = 0; j < rowsN; j++) for (let i = 0; i < cols; i++) {
+        const [k, ph] = tiles[j * cols + i]; tc.fillStyle = `rgb(${colour(k, ph)})`; tc.fillRect(i, j, 1, 1);
+      }
+      c.globalAlpha = soft; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+      c.drawImage(tiny, -s / 2, -s / 2, cols * s, rowsN * s);
+    }
+    c.globalAlpha = 1;
+  };
+  const loop = now => {
+    // Every frame during the opening pulse; after that only a few a second (the wall is still, the soft pixels slow).
+    if (!still.matches && now - born < 5500 ? true : now - last > 50) {
+      if (!still.matches) clock += Math.min(.1, (now - last) / 1000) * .25;
+      last = now; draw(now);
+    }
+    requestAnimationFrame(loop);
+  };
+  addEventListener('resize', fit); addEventListener('scroll', () => draw(performance.now()), { passive: true });
+  fit(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
